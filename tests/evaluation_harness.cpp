@@ -305,6 +305,12 @@ int main(int argc, char **argv) {
 
   std::cout << "=== Running cppIDS Benchmark Evaluation Harness ===\n";
 
+  std::cout << "[CONFIG] Reservoir Size: N=" << NUM_HIDDEN_NEURONS
+            << " | Topology: "
+            << (SNN_HETEROGENEOUS_RESERVOIR ? "Heterogeneous Multi-Timescale"
+                                            : "Homogeneous Baseline")
+            << "\n";
+
   // Load pre-trained baseline neural models
   if (!base_model_path.empty()) {
     if (!snn_load_model(base_model_path)) {
@@ -342,9 +348,12 @@ int main(int argc, char **argv) {
     std::cout << "[SYSTEM] Mode: TRAIN SNN READOUT (R-STDP Active)\n";
   } else if (mode == "test_snn_readout") {
     snn_set_mode(false, true);
-    snn_readout_load_model(model_path);
-    snn_readout_set_mode(true,
-                         false); // Enable readout inference, freeze weights
+    if (!snn_readout_load_model(model_path)) {
+      std::cerr << "[ERROR] Could not load SNN Readout model from "
+                << model_path << "\n";
+      return 1;
+    }
+    snn_readout_set_mode(true, false);
     std::cout << "[SYSTEM] Mode: TEST SNN READOUT (Neuromorphic Inference)\n";
   } else if (mode == "train_lr") {
     snn_set_mode(false, true);       // Keep SNN baseline frozen

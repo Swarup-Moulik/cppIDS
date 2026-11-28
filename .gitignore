@@ -1,10 +1,12 @@
+# Datasets & exports
 *.pcap
-
-/build
-
-commands.txt
-
-full_benchmark_report.txt
-combine_reports.ps1
-
 *.csv
+
+# Build artifacts
+/build/
+
+# Local scripts & combined reports
+commands.txt
+combine_reports.ps1
+full_benchmark_report.txt
+*_bundle.txt

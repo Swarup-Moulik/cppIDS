@@ -3,6 +3,17 @@
 #include <string>
 #include <vector>
 
+#ifndef SNN_RESERVOIR_SIZE
+#define SNN_RESERVOIR_SIZE 8
+#endif
+
+#ifndef SNN_HETEROGENEOUS_RESERVOIR
+#define SNN_HETEROGENEOUS_RESERVOIR 1
+#endif
+
+constexpr int NUM_HIDDEN_NEURONS = SNN_RESERVOIR_SIZE;
+constexpr int NUM_CHANNELS = 6;
+
 /* @brief Callback signature invoked when an SNN hidden neuron fires an anomaly
  * spike */
 typedef void (*anomaly_callback_t)(uint64_t flow_hash, uint32_t channel_id,

@@ -1,10 +1,11 @@
 #pragma once
+#include "snn_core.h"
 #include <array>
 #include <cstdint>
 #include <string>
 
-/* @brief Input dimensionality matching the 8 hidden reservoir neurons */
-constexpr size_t READOUT_INPUTS = 8;
+/* @brief Input dimensionality synchronized with hidden reservoir neurons */
+constexpr size_t READOUT_INPUTS = static_cast<size_t>(NUM_HIDDEN_NEURONS);
 
 /* @brief State tracking context for the downstream supervised Threat LIF neuron
  */
